@@ -1,0 +1,237 @@
+[
+ {
+  "q": "Which basic communication operations are taught in the parallel communication unit of High Performance Computing?",
+  "a": "The basic communication operations taught in the parallel communication unit of High Performance Computing include One-to-All Broadcast, All-to-One Reduction, All-to-All Broadcast and Reduction, All-Reduce, and Prefix-Sum Operations. These are part of the CO2 Unit III Parallel Communication [1].",
+  "cites": [
+   {
+    "n": 1,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 73
+   }
+  ]
+ },
+ {
+  "q": "What are the course outcomes for AC7 – I: MOOC-learn New Skill?",
+  "a": "The course outcomes for AC7 – I: MOOC-learn New Skill are:\n\nCO1: To acquire additional knowledge and skill.\n\nThis outcome is based on the information provided in source [1].",
+  "cites": [
+   {
+    "n": 1,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 66
+   }
+  ]
+ },
+ {
+  "q": "What are the suggested laboratory experiments/assignments for the Business Communication Skills Laboratory course?",
+  "a": "The suggested laboratory experiments/assignments for the Business Communication Skills Laboratory course include:\n\n1. SWOT analysis - To make students aware of their goals, strengths, weaknesses, attitude, moral values, self-confidence, etiquettes, non-verbal skills, and achievements.\n2. Confidence improvement, values, positive attitude, positive thinking, and self-esteem.\n3. Personal & Career Goal setting – Short term & Long term - To explain how to set goals and provide templates for writing short term and long term goals.\n4. Public Speaking - Activities such as prepared speech, extempore speech, and storytelling.\n\nThese activities are designed to enhance various communication and interpersonal skills [2].",
+  "cites": [
+   {
+    "n": 2,
+    "file": "SE_Computer_Engineering_Curriculum_2019_Course.pdf",
+    "page": 38
+   }
+  ]
+ },
+ {
+  "q": "Which case studies are given for the last unit of the deep learning course, for example self-driving cars?",
+  "a": "For the last unit of the deep learning course, which is Reinforcement Learning, the case study given is self-driving cars [1]. Additionally, another case study mentioned is Multi-Digit Number Recognition [2].",
+  "cites": [
+   {
+    "n": 1,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 77
+   },
+   {
+    "n": 2,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 76
+   }
+  ]
+ },
+ {
+  "q": "What are the main course objectives for the Entrepreneurship Development course in the Fourth Year of Computer Engineering at Savitribai Phule Pune University?",
+  "a": "The main course objectives for the Entrepreneurship Development course in the Fourth Year of Computer Engineering at Savitribai Phule Pune University are:\n\n- To introduce the aspects of Entrepreneurship\n- To acquaint with legalities in product development\n- To understand Intellectual Property Rights (IPR), Trademarks, Copyright, and patenting\n- To know the facets of functional plans, Entrepreneurial Finance, and Enterprise Management [1]",
+  "cites": [
+   {
+    "n": 1,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 67
+   }
+  ]
+ },
+ {
+  "q": "What are the reference books for the Artificial Intelligence course in the third year of Computer Engineering at Savitribai Phule Pune University?",
+  "a": "The reference books for the Artificial Intelligence course in the third year of Computer Engineering at Savitribai Phule Pune University are:\n\n1. Nilsson Nils J, \"Artificial Intelligence: A new Synthesis\", Morgan Kaufmann Publishers Inc. San Francisco, CA, ISBN: 978-1-55-860467-4\n2. Patrick Henry Winston, \"Artificial Intelligence\", Addison-Wesley Publishing Company, ISBN: 0-201-53377-4\n3. Andries P. Engelbrecht, \"Computational Intelligence: An Introduction\", 2nd Edition, Wiley India, ISBN: 978-0-470-51250-0\n4. Dr. Lavika Goel, \"Artificial Intelligence: Concepts and Applications\", Wiley publication, ISBN: 9788126519934\n5. Dr. Nilakshi Jain, \"Artificial Intelligence, As per AICTE: Making a System Intelligent\", Wiley publication, ISBN: 9788126579945\n\nThese books are listed in source [2].",
+  "cites": [
+   {
+    "n": 2,
+    "file": "TE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 61
+   }
+  ]
+ },
+ {
+  "q": "Who contributed to writing the Soft Computing syllabus?",
+  "a": "According to the syllabus provided, the Soft Computing course (410253(B)) is contributed to by several professors. Specifically, Dr. Madhuri A. Potey, Prof. Dr. D. V. Patil, Dr. Sandeep Patil, Dr. D. V. Medhane, Prof. P.S.Game, and Dr. Archana Kollu are listed as contributors for this course [5].",
+  "cites": [
+   {
+    "n": 5,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 128
+   }
+  ]
+ },
+ {
+  "q": "What are the course outcomes for Leadership and Personality Development in the third year of Computer Engineering at Savitribai Phule Pune University?",
+  "a": "The course outcomes for Leadership and Personality Development in the third year of Computer Engineering at Savitribai Phule Pune University are as follows:\n\nCO1: Express effectively through communication and improve listening skills\nCO3: Develop effective team leadership abilities.\nCO4: Explore self-motivation and practicing creative/new age thinking.\nCO5: Operate effectively in heterogeneous teams through the knowledge of teamwork, people skills, and leadership qualities.\n\nThese outcomes are cited from source [1].",
+  "cites": [
+   {
+    "n": 1,
+    "file": "TE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 94
+   }
+  ]
+ },
+ {
+  "q": "Which unit of Design and Analysis of Algorithms covers greedy and dynamic programming?",
+  "a": "According to the syllabus, greedy and dynamic programming are covered in Unit III of the Design and Analysis of Algorithms course [1].",
+  "cites": [
+   {
+    "n": 1,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "q": "Which forensics lab programs ask students to recover deleted files and partitions?",
+  "a": "According to the syllabus, in the course 410244(C): Cyber Security and Digital Forensics, students are asked to \"Write a computer forensic application program for Recovering permanent Deleted Files and Deleted Partitions\" [1]. This is part of the curriculum for the fourth year of the Computer Engineering program.",
+  "cites": [
+   {
+    "n": 1,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 59
+   }
+  ]
+ },
+ {
+  "q": "What are the course outcomes for the Foreign Language (Japanese) Module 3?",
+  "a": "The course outcomes for the Foreign Language (Japanese) Module 3 are as follows:\n- CO1: Apply language to communicate confidently and clearly in the Japanese language\n- CO2: Understand and use Japanese script to read and write\n- CO3: Apply knowledge for next advance level reading, writing and listening skills\n- CO4: Develop interest to pursue further study, work and leisure [1]",
+  "cites": [
+   {
+    "n": 1,
+    "file": "TE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 51
+   }
+  ]
+ },
+ {
+  "q": "What are the course outcomes for the Multimedia Techniques course in the fourth year of Computer Engineering at Savitribai Phule Pune University?",
+  "a": "The course outcomes for the Multimedia Techniques course in the fourth year of Computer Engineering at Savitribai Phule Pune University are as follows:\n\nCO1: Describe the media and supporting devices commonly associated with multimedia information and systems.\nCO2: Demonstrate the use of content-based information analysis in a multimedia information system.\nCO3: Critique multimedia presentations in terms of their appropriate use of audio, video, graphics, color, and other information presentation concepts.\nCO4: Implement a multimedia application using an authoring system.\nCO5: Understand technologies for tracking, navigation, and gestural control.\nCO6: Implement Multimedia Internet of Things Architectures. [2]",
+  "cites": [
+   {
+    "n": 2,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 23
+   }
+  ]
+ },
+ {
+  "q": "What are the main course outcomes for the Usability Engineering course in the Fourth Year of Computer Engineering at Savitribai Phule Pune University?",
+  "a": "The main course outcomes for the Usability Engineering course (410257: Audit Course 8) in the Fourth Year of Computer Engineering at Savitribai Phule Pune University are:\n\nCO1: Describe the human centered design process and usability engineering process and their roles in system design and development.\nCO2: Discuss usability design guidelines, their foundations, assumptions, advantages, and weaknesses.\nCO3: Design a user interface based on analysis of human needs and prepare a prototype system.\nCO4: Assess user interfaces using different usability engineering techniques.\nCO5: Present the design decisions [3]",
+  "cites": [
+   {
+    "n": 3,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 120
+   }
+  ]
+ },
+ {
+  "q": "What are the main test strategies covered in the Strategic Approach to Software Testing, Verification and Validation unit?",
+  "a": "The main test strategies covered in the Strategic Approach to Software Testing, Verification and Validation unit include:\n\n- Organizing for Software Testing\n- Software Testing Strategy—The Big Picture\n- Criteria for Completion of Testing\n- Strategic Issues\n- Test Strategies for Conventional Software\n- Unit Testing\n- Integration Testing\n- Test Strategies for Object-Oriented Software\n- Unit Testing in the OO Context\n- Integration Testing in the OO Context\n- Test Strategies forWebApps\n- Validation Testing\n- Validation-Test Criteria\n\nThese strategies are part of the Software Engineering course [1].",
+  "cites": [
+   {
+    "n": 1,
+    "file": "SE_Computer_Engineering_Curriculum_2019_Course.pdf",
+    "page": 53
+   }
+  ]
+ },
+ {
+  "q": "What are the main course objectives for the Smart Cities course in the Computer Engineering syllabus?",
+  "a": "The main course objectives for the Smart Cities course in the Computer Engineering syllabus are:\n\n1. To identify urban problems\n2. To study effective and feasible ways to coordinate urban technologies\n3. To study models and methods for effective implementation of Smart Cities\n4. To study new technologies for Communication and Dissemination\n5. To study new forms of Urban Governance and Organization [1]",
+  "cites": [
+   {
+    "n": 1,
+    "file": "SE_Computer_Engineering_Curriculum_2019_Course.pdf",
+    "page": 44
+   }
+  ]
+ },
+ {
+  "q": "What team skills does project based learning expect students to develop?",
+  "a": "Project-based learning (PBL) expects students to develop several team skills, including:\n\n1. Consensual decision making skills [1]\n2. Dialogue and discussion skills [1]\n3. Team maintenance skills [5]\n4. Conflict management skills [5]\n5. Team leadership skills [5]\n\nThese skills are crucial for effective collaboration and problem-solving in group settings.",
+  "cites": [
+   {
+    "n": 1,
+    "file": "SE_Computer_Engineering_Curriculum_2019_Course.pdf",
+    "page": 74
+   },
+   {
+    "n": 5,
+    "file": "SE_Computer_Engineering_Curriculum_2019_Course.pdf",
+    "page": 75
+   }
+  ]
+ },
+ {
+  "q": "What are the key topics covered in the unit on hybrid systems in the fourth-year Computer Engineering syllabus?",
+  "a": "The key topics covered in the unit on hybrid systems include:\n1. Hybrid systems paradigm\n2. Hybrid connectionist production systems\n3. Hybrid connectionist logic programming systems\n4. Hybrid fuzzy connectionist production systems\n5. Hybrid systems for speech and language processing\n6. Hybrid systems for decision making\n\nThese topics are part of the course content for Unit VI on Soft Computing [1].",
+  "cites": [
+   {
+    "n": 1,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 96
+   }
+  ]
+ },
+ {
+  "q": "What is covered in the unit on parallel information retrieval?",
+  "a": "According to the syllabus, Unit VI on Parallel Information Retrieval covers the following topics:\n\n- Parallel Query Processing\n- MapReduce\n\nThis information is cited from source [1] [2].",
+  "cites": [
+   {
+    "n": 1,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 37
+   },
+   {
+    "n": 2,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 35
+   }
+  ]
+ },
+ {
+  "q": "What are the credit hours and examination scheme for the Open Elective II course in the Fourth Year of Computer Engineering at Savitribai Phule Pune University?",
+  "a": "The credit hours for the Open Elective II course in the Fourth Year of Computer Engineering at Savitribai Phule Pune University are 03. The examination scheme consists of In-Sem (Paper): 30 Marks and End-Sem (Paper): 70 Marks [1].",
+  "cites": [
+   {
+    "n": 1,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 104
+   }
+  ]
+ },
+ {
+  "q": "What are the CO-PO mappings for the Blockchain Technology course?",
+  "a": "The CO-PO mappings for the Blockchain Technology course are provided in the syllabus [2]. Here are the mappings based on the information given:\n\n- CO1: Unit II - Feature Engineering\n- CO2: Unit IV - Cryptocurrency – Bitcoin, and Token\n- CO3: Unit V - Blockchain Ethereum Platform using Solidity\n- CO5: Illustrate the Ethereum public block chain platform\n- CO6: Identify relative application where block chain technology can be effectively used and implemented.\n\nThese mappings indicate how the course outcomes (CO) align with the program outcomes (PO) for the Blockchain Technology course.",
+  "cites": [
+   {
+    "n": 2,
+    "file": "BE_Computer_Engineering_Syllabus_2019_Course.pdf",
+    "page": 19
+   }
+  ]
+ }
+]

@@ -1,0 +1,39 @@
+{
+  "split": "val",
+  "n_questions": 40,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker": "BAAI/bge-reranker-base",
+  "pool": 30,
+  "modes": {
+    "bm25_naive": {
+      "recall@1": 0.525,
+      "recall@5": 0.75,
+      "recall@10": 0.85,
+      "ms_per_query": 1.1
+    },
+    "bm25": {
+      "recall@1": 0.575,
+      "recall@5": 0.75,
+      "recall@10": 0.8,
+      "ms_per_query": 1.0
+    },
+    "dense": {
+      "recall@1": 0.425,
+      "recall@5": 0.725,
+      "recall@10": 0.775,
+      "ms_per_query": 47.0
+    },
+    "hybrid": {
+      "recall@1": 0.6,
+      "recall@5": 0.775,
+      "recall@10": 0.825,
+      "ms_per_query": 10.3
+    },
+    "rerank": {
+      "recall@1": 0.55,
+      "recall@5": 0.775,
+      "recall@10": 0.85,
+      "ms_per_query": 3204.6
+    }
+  }
+}

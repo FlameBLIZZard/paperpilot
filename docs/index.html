@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperPilot: search the SPPU Computer Engineering syllabus</title>
+<meta name="description" content="Hybrid BM25 + embedding search over the SPPU Computer Engineering 2019 syllabus, running in your browser. Every result shows its PDF and page.">
+<style>
+  :root { --ink: #16181d; --mute: #5d6470; --line: #e3e6eb; --accent: #1f4fd1; --soft: #f4f6fa; }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); max-width: 820px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  h1 { font-size: 1.9rem; margin: 0; } .sub { color: var(--mute); margin: .3rem 0 1.4rem; }
+  form { display: flex; gap: .5rem; }
+  input { flex: 1; padding: .7rem .9rem; font: inherit; border: 1px solid #c4c9d2; border-radius: 10px; }
+  input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  button { padding: .7rem 1.1rem; font: inherit; font-weight: 600; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: wait; }
+  .status { color: var(--mute); font-size: .9rem; margin: .6rem 0 1rem; min-height: 1.3em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.2rem; }
+  .chip { font-size: .85rem; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; font-weight: 400; }
+  .hit { border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; margin-bottom: .7rem; }
+  .meta { font-size: .85rem; color: var(--mute); display: flex; gap: .6rem; flex-wrap: wrap; align-items: baseline; }
+  .meta a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .course { font-weight: 600; color: var(--ink); margin: .2rem 0; }
+  .text { font-size: .94rem; } mark { background: #fff1a8; padding: 0 1px; }
+  details { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; } summary { cursor: pointer; font-weight: 600; }
+  .ex { background: var(--soft); border-radius: 10px; padding: .8rem 1rem; margin: .7rem 0; font-size: .94rem; }
+  .ex b { display: block; margin-bottom: .3rem; }
+  footer { margin-top: 2.5rem; color: var(--mute); font-size: .85rem; } footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<h1>PaperPilot</h1>
+<p class="sub">Search the SPPU Computer Engineering syllabus (2019 course, second to fourth year, 308 pages). Every result shows the PDF and page it came from. Runs fully in your browser.</p>
+
+<form id="f">
+  <input id="q" placeholder="e.g. Which unit of Machine Learning covers support vector machines?" autocomplete="off" autofocus>
+  <button id="go">Search</button>
+</form>
+<div class="status" id="status">Loading the index...</div>
+<div class="chips" id="chips"></div>
+<div id="out"></div>
+
+<details id="exbox" hidden>
+  <summary>Example answers from the full local pipeline</summary>
+  <p class="sub">The full version adds a cross-encoder reranker and writes an answer with qwen2.5:7b through Ollama, citing each source. These are real outputs from the test run.</p>
+  <div id="examples"></div>
+</details>
+
+<footer>
+  Hybrid search: BM25 (keywords) and bge-small-en-v1.5 embeddings (meaning), merged with reciprocal rank fusion.
+  On the 100-question test set this browser version finds the right page in the top 5 for 82% of questions; the local version with the reranker reaches 92%.
+  <a href="https://github.com/FlameBLIZZard/paperpilot">Code and evaluation on GitHub</a>.
+</footer>
+
+<script type="module">
+import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3";
+
+const PREFIX = "Represent this sentence for searching relevant passages: ";
+const STOP = new Set(("a an and are as at be by for from has have how i in is it its of on or that the this to was what when " +
+  "where which who why will with does do can").split(" "));
+const tok = s => (s.toLowerCase().match(/[a-z0-9]+/g) || []).filter(t => !STOP.has(t));
+const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const $ = id => document.getElementById(id);
+
+let data, emb, bm, embed;
+
+function buildBM25(texts, k1 = 1.5, b = 0.75) {
+  const tf = texts.map(t => { const m = new Map(); for (const w of tok(t)) m.set(w, (m.get(w) || 0) + 1); return m; });
+  const len = tf.map(m => [...m.values()].reduce((a, x) => a + x, 0));
+  const avg = len.reduce((a, x) => a + x, 0) / len.length;
+  const df = new Map(); for (const m of tf) for (const w of m.keys()) df.set(w, (df.get(w) || 0) + 1);
+  const n = texts.length, idf = new Map();
+  for (const [w, d] of df) idf.set(w, Math.log(1 + (n - d + 0.5) / (d + 0.5)));
+  return q => {
+    const qt = tok(q);
+    return tf.map((m, i) => {
+      const norm = k1 * (1 - b + b * len[i] / avg);
+      let s = 0; for (const w of qt) { const f = m.get(w); if (f) s += idf.get(w) * f * (k1 + 1) / (f + norm); }
+      return s;
+    });
+  };
+}
+
+const order = (scores, k) => scores.map((s, i) => [s, i]).sort((a, b) => b[0] - a[0]).slice(0, k);
+
+function rrf(lists, k, c = 60) {
+  const score = new Map();
+  for (const list of lists) list.forEach((id, r) => score.set(id, (score.get(id) || 0) + 1 / (c + r + 1)));
+  return [...score.entries()].sort((a, b) => b[1] - a[1]).slice(0, k).map(x => x[0]);
+}
+
+async function search(q) {
+  const kw = order(bm(q), 30).filter(x => x[0] > 0).map(x => x[1]);
+  const v = (await embed(PREFIX + q, {pooling: "cls", normalize: true})).data;
+  const d = data.dim, sims = new Array(data.chunks.length);
+  for (let i = 0; i < sims.length; i++) { let s = 0; for (let j = 0; j < d; j++) s += emb[i * d + j] * v[j]; sims[i] = s; }
+  const dense = order(sims, 30).map(x => x[1]);
+  return rrf([kw, dense], 5);
+}
+
+function highlight(text, q) {
+  const words = new Set(tok(q).filter(w => w.length > 2));
+  return esc(text).replace(/[A-Za-z0-9]+/g, w => words.has(w.toLowerCase()) ? `<mark>${w}</mark>` : w);
+}
+
+function show(ids, q) {
+  $("out").innerHTML = ids.map((id, n) => {
+    const c = data.chunks[id], url = data.sources[c.f];
+    const year = c.c.split(". ")[0], course = c.c.split(". ").slice(1).join(". ");
+    return `<div class="hit"><div class="meta"><span>#${n + 1}</span><a href="${url}#page=${c.p}" target="_blank" rel="noopener">${esc(c.f.replace(/_/g, " ").replace(".pdf", ""))}, page ${c.p}</a><span>${esc(year)}</span></div>` +
+      (course ? `<div class="course">${esc(course)}</div>` : "") + `<div class="text">${highlight(c.t, q)}</div></div>`;
+  }).join("");
+}
+
+async function run(q) {
+  if (!q.trim() || !embed) return;
+  $("q").value = q; $("go").disabled = true; $("status").textContent = "Searching...";
+  const t0 = performance.now(); const ids = await search(q);
+  $("status").textContent = `Top 5 passages in ${Math.round(performance.now() - t0)} ms`;
+  show(ids, q); $("go").disabled = false;
+}
+
+$("f").onsubmit = e => { e.preventDefault(); run($("q").value); };
+window.paperpilot = { search, chunk: id => data.chunks[id] };  // used by scripts/eval_browser_demo
+
+const samples = ["Which unit of Machine Learning covers support vector machines?", "How many credits is Database Management Systems?",
+  "Which lab assignment uses NLTK for tokenization?", "Textbooks for Pattern Recognition", "What does the blockchain consensus unit cover?"];
+$("chips").innerHTML = samples.map(s => `<button class="chip" type="button">${esc(s)}</button>`).join("");
+$("chips").onclick = e => { if (e.target.classList.contains("chip")) run(e.target.textContent); };
+
+(async () => {
+  $("go").disabled = true;
+  const [d, buf, ex] = await Promise.all([fetch("data/chunks.json").then(r => r.json()),
+    fetch("data/emb.bin").then(r => r.arrayBuffer()), fetch("data/examples.json").then(r => r.json()).catch(() => [])]);
+  data = d; emb = new Float32Array(buf);
+  bm = buildBM25(data.chunks.map(c => `${c.c}. ${c.t}`));
+  $("status").textContent = `Index ready (${data.chunks.length} passages). Loading the embedding model (about 35 MB, first visit only)...`;
+  embed = await pipeline("feature-extraction", "Xenova/bge-small-en-v1.5", {dtype: "q8"});
+  $("status").textContent = "Ready. Ask anything about the syllabus."; $("go").disabled = false;
+  if (ex.length) {
+    $("exbox").hidden = false;
+    $("examples").innerHTML = ex.map(x => `<div class="ex"><b>${esc(x.q)}</b>${esc(x.a)}<div class="meta">${x.cites.map(c => `[${c.n}] ${esc(c.file)}, page ${c.page}`).join(" · ")}</div></div>`).join("");
+  }
+})().catch(err => { $("status").textContent = "Could not load: " + err.message; });
+</script>
+</body>
+</html>

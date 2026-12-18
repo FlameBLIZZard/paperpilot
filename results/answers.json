@@ -1,0 +1,8 @@
+{
+  "grounded": 0.96,
+  "cites_gold": 0.83,
+  "gold_in_context": 0.92,
+  "n": 100,
+  "model": "qwen2.5:7b",
+  "seconds_per_question": 4.6
+}

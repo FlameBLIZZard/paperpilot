@@ -1,0 +1,33 @@
+{
+  "split": "val",
+  "n_questions": 40,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "pool": 30,
+  "modes": {
+    "bm25": {
+      "recall@1": 0.575,
+      "recall@5": 0.75,
+      "recall@10": 0.8,
+      "ms_per_query": 1.4
+    },
+    "dense": {
+      "recall@1": 0.425,
+      "recall@5": 0.725,
+      "recall@10": 0.775,
+      "ms_per_query": 42.1
+    },
+    "hybrid": {
+      "recall@1": 0.6,
+      "recall@5": 0.775,
+      "recall@10": 0.825,
+      "ms_per_query": 10.1
+    },
+    "rerank": {
+      "recall@1": 0.575,
+      "recall@5": 0.675,
+      "recall@10": 0.675,
+      "ms_per_query": 550.8
+    }
+  }
+}
